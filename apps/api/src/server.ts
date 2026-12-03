@@ -1,14 +1,26 @@
-import 'dotenv/config';
-import { buildApp } from './app.js';
+import { buildApp } from "./app.js";
 
-const port = Number(process.env.PORT ?? 3001);
-const host = process.env.HOST ?? '0.0.0.0';
+const start = async () => {
+  const app = await buildApp();
 
-const app = await buildApp();
+  const shutdown = async (signal: string) => {
+    app.log.info({ signal }, "Shutting down");
+    await app.close();
+    process.exit(0);
+  };
 
-try {
-  await app.listen({ port, host });
-} catch (err) {
-  app.log.error(err);
-  process.exit(1);
-}
+  process.on("SIGINT", () => void shutdown("SIGINT"));
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
+
+  try {
+    await app.listen({
+      port: app.config.PORT,
+      host: app.config.HOST,
+    });
+  } catch (err) {
+    app.log.error(err);
+    process.exit(1);
+  }
+};
+
+void start();

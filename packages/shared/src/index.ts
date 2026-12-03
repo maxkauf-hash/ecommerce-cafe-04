@@ -7,3 +7,4 @@ export * from './utils/stock.js';
 export * from './schemas/api-error.js';
 export * from './schemas/order.js';
 export * from './schemas/media.js';
+export * from './schemas/home-page.js';

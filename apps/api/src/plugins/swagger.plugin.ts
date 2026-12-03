@@ -22,7 +22,6 @@ const swaggerPlugin: FastifyPluginAsync = async (fastify) => {
         { name: "Documentation", description: "API documentation endpoints" },
       ],
       components: {} as OpenAPIV3_1.ComponentsObject,
-      paths,
     },
   });
 
